@@ -11,3 +11,11 @@ def test_users_are_stored():
     add_user(db, "musa", "pw")
     assert find_user(db, "musa") == "musa"
     assert find_user(db, "nobody") is None
+
+
+def test_certificates_are_found():
+    import os
+
+    from app.remote import trusted_certificates
+
+    assert os.path.exists(trusted_certificates())
